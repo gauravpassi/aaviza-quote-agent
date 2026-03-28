@@ -56,6 +56,16 @@ export const LABOUR_OPS = [
   { op:'Packing & Labelling',       cycles:1,  cycleTime:3.00 },
 ];
 
+// Default vendor map: commodity → [vendorKeys] — editable in Step 3
+export const DEFAULT_VENDOR_MAP = {
+  Wire:      ['MITHRA', 'ANAND'],
+  Terminal:  ['PUNITH', 'WURTH'],
+  Connector: ['PUNITH', 'WURTH'],
+  HST:       ['SRITEK'],
+  Solder:    ['SRITEK'],
+};
+
+
 export const COST_BASE = {
   material: 197.37,
   labour:   33.33,
@@ -90,7 +100,7 @@ export const DEMO_JOB = {
 export const STEPS = [
   { id:1, name:'Enquiry Intake',    short:'Intake',    icon:'📩', sub:'Parse & verify RFQ',        approval:false, tabs:['Enquiry Review','Customer Details'] },
   { id:2, name:'BOM Parsing',       short:'BOM',       icon:'📐', sub:'Map & classify components',  approval:false, tabs:['Engg BOM','BOM Costing','Master'] },
-  { id:3, name:'Vendor Mapping',    short:'Mapping',   icon:'🗺', sub:'Match parts to suppliers',   approval:false, tabs:['Vendor Rules','Commodity Map'] },
+  { id:3, name:'Vendor Mapping',    short:'Mapping',   icon:'🗺', sub:'Review & approve vendor list', approval:true,  tabs:['Vendor Rules','Commodity Map'] },
   { id:4, name:'RFQ Dispatch',      short:'Dispatch',  icon:'📧', sub:'Send vendor enquiries',      approval:false, tabs:['Outbound Email','RFQ Tracker'] },
   { id:5, name:'Quote Collection',  short:'Collection',icon:'📥', sub:'Receive & log vendor quotes',approval:false, tabs:['Inbox Monitor','Comparison Matrix'] },
   { id:6, name:'Vendor Scoring',    short:'Scoring',   icon:'⚖️', sub:'Compare & select vendors',   approval:true,  tabs:['Comparison Matrix','Vendor Selection'] },
